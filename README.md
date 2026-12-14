@@ -1,30 +1,31 @@
-ASTRA Neural Model Starter
-==========================
+SPAR-Net
 
-This is a first supervised ML baseline, NOT a validated astrophotography model.
-The generator creates artificial star fields and paired noisy/clean images so
-the pipeline can be tested while the promised Cosmino dataset is unavailable.
-Do not describe synthetic results as real-dataset validation.
+Star-Preserving Astronomical Restoration Network A Residual U-Net approach to low-light astrophotography
 
-Run these commands in the ASTRA VS Code terminal (with its .venv activated):
+Team Castor & Pollux (Namrata Murjani, Rohitashwa Pandey) · Cosmothon 2026, Problem 03 (AI/ML)
 
-  python -m pip install -r requirements-model.txt
+Status: early prototype. Trained on a small synthetic dataset and not yet validated on real telescope data.
 
-For NVIDIA GPU training, install the CUDA-enabled PyTorch build appropriate
-for the machine/driver using the official PyTorch install selector.
+What it does
 
-  python generate_synthetic_dataset.py --train 1200 --val 150 --size 256
-  python train_astra.py --epochs 12 --batch-size 8
+SPAR-Net aims to reveal faint structure in low-light night-sky images while keeping stars intact. A Residual U-Net predicts a correction that is added to the input:
 
-Checkpoint: checkpoints/astra_resunet.pt
+output = clamp(input + predicted_residual, 0, 1)
 
-If CUDA runs out of memory, try --batch-size 4. For a quick pipeline test,
-use --train 400 --val 60. On CPU, use a smaller dataset and expect slower runs.
+What's in this repo
+Residual U-Net prototype: ResidualUNet(base=24), channels 3→24→48→96→192, L1 loss, AdamW, 256×256 patches, trained on 100 synthetic pairs (CPU-only laptop).
+Streamlit demo: loads FITS/PNG/JPG, applies percentile normalization + Asinh stretch, exports PNG/FITS. This is display enhancement only and is not connected to the neural model.
+Results
+Test	Result
+Synthetic validation (epoch 11)	PSNR 33.09 dB, L1 0.0127
+Real M13 image	Output nearly black (synthetic-to-real gap)
 
-Model: compact residual U-Net; supervised noisy-to-clean learning; L1 loss;
-validation L1 and PSNR. infer_astra.py provides model loading and inference.
+33.09 dB is a synthetic result, not real-telescope performance.
 
-When the Cosmino dataset arrives, inspect its structure and labels first.
-Create a separate real-data train/validation split and report those results
-separately. Synthetic star fields cannot represent every real sensor, optic,
-tracking, sky-gradient, nebula or galaxy condition.
+Run the demo
+bash
+pip install -r requirements.txt
+streamlit run app.py   # change to your file name
+Next steps
+
+Train on realistic, varied degradations and real night-sky data, then check star positions, brightness and artefacts to confirm the model does not invent detail.
