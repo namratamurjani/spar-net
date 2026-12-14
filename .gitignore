@@ -1,0 +1,43 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Raw astronomical data
+*.fits
+*.fit
+*.fts
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Temporary files
+temp/
+tmp/
+.cache/
+
+# Local datasets and backups
+data/
+data_backup/
+data_v2/
+fits_sample/
+ASTRA_Demo/
+
+# Large packaged submissions
+ASTRA_Hackathon_Submission.zip
+
+# Model checkpoints
+checkpoints/
+
+# Intermediate numerical outputs
+*.npy
